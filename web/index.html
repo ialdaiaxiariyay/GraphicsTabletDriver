@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数位板驱动 · Web 配置</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 16.5 15.2 4.3a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L8 21.5H3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M13 7.5 17 11.5" stroke="currentColor" stroke-width="1.7"/>
+      </svg>
+      <div>
+        <h1>数位板驱动 <span class="ver" id="version"></span></h1>
+        <p class="sub">Graphics Tablet Driver · Web 配置</p>
+      </div>
+    </div>
+
+    <div class="conn" id="connBox">
+      <span class="dot" id="dot"></span>
+      <div>
+        <strong id="connText">未连接</strong>
+        <small id="connSub">等待数位板…</small>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="overview">概览</button>
+    <button class="tab" data-tab="mapping">屏幕映射</button>
+    <button class="tab" data-tab="pressure">压感</button>
+    <button class="tab" data-tab="buttons">按键</button>
+    <button class="tab" data-tab="wheel">滚轮</button>
+    <button class="tab" data-tab="web">网页服务</button>
+    <button class="tab" data-tab="debug">调试</button>
+  </nav>
+
+  <main>
+
+    <!-- ---------------------------------------------------------- overview -->
+    <section class="panel active" id="tab-overview">
+      <div class="grid two">
+        <div class="card">
+          <h2>设备状态</h2>
+          <dl class="kv">
+            <dt>型号</dt><dd id="ovProduct">—</dd>
+            <dt>VID / PID</dt><dd id="ovVidPid">—</dd>
+            <dt>采样率</dt><dd id="ovRate">—</dd>
+            <dt>报文总数</dt><dd id="ovPackets">—</dd>
+            <dt>注入方式</dt><dd id="ovBackend">—</dd>
+            <dt>坐标范围</dt><dd id="ovRange">—</dd>
+            <dt>压感范围</dt><dd id="ovPressureRange">—</dd>
+            <dt>原始报文</dt><dd><code id="ovReport" class="hex">—</code></dd>
+          </dl>
+          <div class="row">
+            <button class="btn" id="btnTestPen">测试画笔</button>
+            <button class="btn ghost" id="btnReconnect">重新连接设备</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>实时笔迹</h2>
+          <canvas id="pad" width="640" height="360"></canvas>
+          <div class="row" style="margin-top:8px">
+            <button class="btn ghost" id="btnClearPad">清空笔迹</button>
+            <span class="hint inline" id="streamState">连接实时流…</span>
+          </div>
+          <div class="meters">
+            <div class="meter"><span>压力</span><div class="bar"><i id="pressureBar"></i></div><b id="pressureVal">0</b></div>
+            <div class="meter"><span>坐标</span><div class="coords" id="coordVal">—</div></div>
+            <div class="meter"><span>按键</span><div class="chips" id="buttonVal">—</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------- mapping -->
+    <section class="panel" id="tab-mapping">
+      <div class="card">
+        <h2>屏幕映射</h2>
+        <p class="hint">把数位板的活动区域映射到指定显示器或指定矩形。拖动蓝色方框或四角可调整映射区域。</p>
+
+        <div class="field">
+          <label for="mapMonitor">显示器</label>
+          <select id="mapMonitor"></select>
+          <span class="hint inline" id="mapMonitorInfo"></span>
+        </div>
+
+        <div class="mapwrap">
+          <canvas id="mapCanvas" width="720" height="400"></canvas>
+        </div>
+
+        <div class="grid four">
+          <div class="field"><label>左 <small>left</small></label><input type="number" id="mapLeft" min="0" max="1" step="0.001"></div>
+          <div class="field"><label>上 <small>top</small></label><input type="number" id="mapTop" min="0" max="1" step="0.001"></div>
+          <div class="field"><label>右 <small>right</small></label><input type="number" id="mapRight" min="0" max="1" step="0.001"></div>
+          <div class="field"><label>下 <small>bottom</small></label><input type="number" id="mapBottom" min="0" max="1" step="0.001"></div>
+        </div>
+
+        <div class="checks">
+          <label class="check"><input type="checkbox" id="mapFlipX"> 水平翻转 <small>flip X</small></label>
+          <label class="check"><input type="checkbox" id="mapFlipY"> 垂直翻转 <small>flip Y</small></label>
+          <label class="check"><input type="checkbox" id="mapLeftHand"> 左手模式 <small>left hand</small></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------- pressure -->
+    <section class="panel" id="tab-pressure">
+      <div class="grid two">
+        <div class="card">
+          <h2>压感曲线</h2>
+          <label class="check"><input type="checkbox" id="pAuto"> 自动使用设备压感范围 <small>推荐</small></label>
+          <div class="field"><label>起始压力 <small id="pMinVal"></small></label>
+            <input type="range" id="pMin" min="0" max="4095" step="1">
+          </div>
+          <div class="field"><label>满压压力 <small id="pMaxVal"></small></label>
+            <input type="range" id="pMax" min="0" max="4095" step="1">
+          </div>
+          <div class="field"><label>曲线 <small id="pCurveVal"></small></label>
+            <input type="range" id="pCurve" min="0.2" max="3" step="0.05">
+          </div>
+          <div class="field"><label>平滑 <small id="pSmoothVal"></small></label>
+            <input type="range" id="pSmooth" min="0" max="0.95" step="0.01">
+          </div>
+          <div class="field">
+            <label>定位模式</label>
+            <select id="pMode">
+              <option value="absolute">绝对定位 (absolute)</option>
+              <option value="relative">相对移动 (relative)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>压感注入</label>
+            <select id="pInject">
+              <option value="pen">合成画笔 (Windows Ink，带压力)</option>
+              <option value="mouse">鼠标事件 (兼容性最好)</option>
+              <option value="both">两者同时</option>
+            </select>
+          </div>
+        </div>
+        <div class="card">
+          <h2>曲线预览</h2>
+          <canvas id="curveCanvas" width="480" height="360"></canvas>
+          <p class="hint">横轴为原始压力，纵轴为输出压力。曲线值 &gt;1 更软，&lt;1 更硬。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------- buttons -->
+    <section class="panel" id="tab-buttons">
+      <div class="card">
+        <h2>快捷键 / 按键映射</h2>
+        <p class="hint">按键编号来自 HID 报文。可用动作：<code>none</code>、<code>mouse:left</code>、<code>mouse:right</code>、
+          <code>mouse:middle</code>、<code>key:ctrl+z</code>、<code>key:f5</code>、<code>wheel:up</code>、<code>volume:up</code>。</p>
+        <div id="buttonList" class="bindlist"></div>
+        <div class="row">
+          <button class="btn ghost" id="btnAddButton">添加按键</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------- wheel -->
+    <section class="panel" id="tab-wheel">
+      <div class="card">
+        <h2>滚轮 / 旋钮</h2>
+        <div class="field">
+          <label>数据来源</label>
+          <select id="wSource">
+            <option value="z">Z 轴 (常见于滚轮)</option>
+            <option value="none">不使用</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>功能</label>
+          <select id="wMode">
+            <option value="scroll">滚动</option>
+            <option value="zoom">缩放 (Ctrl + 滚轮)</option>
+            <option value="volume">音量</option>
+            <option value="brush">画笔大小 ([ ])</option>
+            <option value="none">关闭</option>
+          </select>
+        </div>
+        <div class="field"><label>灵敏度 <small id="wStepVal"></small></label>
+          <input type="range" id="wStep" min="1" max="20" step="1">
+        </div>
+        <label class="check"><input type="checkbox" id="wInvert"> 反向 <small>invert</small></label>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------- web -->
+    <section class="panel" id="tab-web">
+      <div class="card">
+        <h2>网页配置服务</h2>
+        <p class="hint">修改端口后需要重新绑定监听；保存后当前页面会自动跳转到新端口。</p>
+        <div class="grid two">
+          <div class="field"><label>监听端口 <small>port</small></label><input type="number" id="webPort" min="1" max="65535"></div>
+          <div class="field"><label>绑定地址 <small>bind</small></label><input type="text" id="webBind" placeholder="127.0.0.1"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="webEnabled"> 启用网页配置服务</label>
+        <p class="hint">绑定 <code>0.0.0.0</code> 会允许局域网访问，请自行确认网络环境安全。</p>
+        <div class="row">
+          <button class="btn" id="btnOpenNew">在新标签页打开</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------- debug -->
+    <section class="panel" id="tab-debug">
+      <div class="grid two">
+        <div class="card">
+          <h2>HID 能力</h2>
+          <div id="capsTable" class="tablewrap"></div>
+          <div class="row">
+            <button class="btn ghost" id="btnRefreshCaps">刷新</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>原始报文</h2>
+          <pre id="rawReport" class="hexblock">—</pre>
+          <h2>注入事件（最近 64 条）</h2>
+          <p class="hint">左右键误触发时，看这里是否出现 <code>barrel</code>/<code>eraser</code> 标记。</p>
+          <div id="injectedTable" class="tablewrap" style="max-height:220px"></div>
+          <div class="row">
+            <button class="btn ghost" id="btnClearInjected">清空记录</button>
+          </div>
+          <h2>系统 HID 设备</h2>
+          <div id="deviceList" class="tablewrap"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="savebar">
+    <div class="saveinfo" id="saveInfo">配置已同步</div>
+    <div class="row">
+      <button class="btn ghost" id="btnReset">恢复默认</button>
+      <button class="btn primary" id="btnSave">保存配置</button>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>

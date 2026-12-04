@@ -1,0 +1,12 @@
+build/
+bin/
+build/generated/
+build/compile_commands.json
+.cache/
+.tmp/
+.vscode/
+.vs/
+.idea/
+*.user
+*.suo
+_*

@@ -1,0 +1,44 @@
+# clangd configuration for GraphicsTabletDriver
+# Compile flags, target triple and system headers come from
+# build/compile_commands.json + --query-driver (see .vscode/settings.json).
+
+CompileFlags:
+  # Fallback for files that are not in the compilation database yet.
+  Add:
+    - -std=c++20
+    - -DUNICODE
+    - -D_UNICODE
+    - -D_WIN32_WINNT=0x0A00
+    - -DWINVER=0x0A00
+    - -DWIN32_LEAN_AND_MEAN
+    - -DNOMINMAX
+    - -D_CRT_SECURE_NO_WARNINGS
+  # MinGW system headers are noisy under clang; do not let them raise errors.
+  Remove:
+    - -Werror
+
+Diagnostics:
+  UnusedIncludes: None
+  MissingIncludes: None
+  ClangTidy:
+    Add:
+      - bugprone-*
+      - performance-*
+    Remove:
+      - bugprone-easily-swappable-parameters
+      - performance-enum-size
+  Suppress:
+    - modernize-use-trailing-return-type
+
+InlayHints:
+  Enabled: true
+  ParameterNames: true
+  DeducedTypes: true
+  Designators: true
+
+Completion:
+  AllScopes: true
+  HeaderInsertion: IWYU
+
+Hover:
+  ShowAKA: true
