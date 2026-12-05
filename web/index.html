@@ -16,9 +16,14 @@
         <path d="M13 7.5 17 11.5" stroke="currentColor" stroke-width="1.7"/>
       </svg>
       <div>
-        <h1>数位板驱动 <span class="ver" id="version"></span></h1>
-        <p class="sub">Graphics Tablet Driver · Web 配置</p>
+        <h1><span data-i18n="数位板驱动">数位板驱动</span> <span class="ver" id="version"></span></h1>
+        <p class="sub"><span data-i18n="Graphics Tablet Driver · Web 配置">Graphics Tablet Driver · Web 配置</span></p>
       </div>
+    </div>
+
+    <div class="lang" id="langSwitch">
+      <button type="button" data-lang="zh" class="on">中文</button>
+      <button type="button" data-lang="en">EN</button>
     </div>
 
     <div class="conn" id="connBox">
@@ -31,13 +36,13 @@
   </header>
 
   <nav class="tabs" id="tabs">
-    <button class="tab active" data-tab="overview">概览</button>
-    <button class="tab" data-tab="mapping">屏幕映射</button>
-    <button class="tab" data-tab="pressure">压感</button>
-    <button class="tab" data-tab="buttons">按键</button>
-    <button class="tab" data-tab="wheel">滚轮</button>
-    <button class="tab" data-tab="web">网页服务</button>
-    <button class="tab" data-tab="debug">调试</button>
+    <button class="tab active" data-tab="overview" data-i18n="概览">概览</button>
+    <button class="tab" data-tab="mapping" data-i18n="屏幕映射">屏幕映射</button>
+    <button class="tab" data-tab="pressure" data-i18n="压感">压感</button>
+    <button class="tab" data-tab="buttons" data-i18n="按键">按键</button>
+    <button class="tab" data-tab="wheel" data-i18n="滚轮">滚轮</button>
+    <button class="tab" data-tab="web" data-i18n="网页服务">网页服务</button>
+    <button class="tab" data-tab="debug" data-i18n="调试">调试</button>
   </nav>
 
   <main>
@@ -46,34 +51,34 @@
     <section class="panel active" id="tab-overview">
       <div class="grid two">
         <div class="card">
-          <h2>设备状态</h2>
+          <h2 data-i18n="设备状态">设备状态</h2>
           <dl class="kv">
-            <dt>型号</dt><dd id="ovProduct">—</dd>
+            <dt data-i18n="型号">型号</dt><dd id="ovProduct">—</dd>
             <dt>VID / PID</dt><dd id="ovVidPid">—</dd>
-            <dt>采样率</dt><dd id="ovRate">—</dd>
-            <dt>报文总数</dt><dd id="ovPackets">—</dd>
-            <dt>注入方式</dt><dd id="ovBackend">—</dd>
-            <dt>坐标范围</dt><dd id="ovRange">—</dd>
-            <dt>压感范围</dt><dd id="ovPressureRange">—</dd>
-            <dt>原始报文</dt><dd><code id="ovReport" class="hex">—</code></dd>
+            <dt data-i18n="采样率">采样率</dt><dd id="ovRate">—</dd>
+            <dt data-i18n="报文总数">报文总数</dt><dd id="ovPackets">—</dd>
+            <dt data-i18n="注入方式">注入方式</dt><dd id="ovBackend">—</dd>
+            <dt data-i18n="坐标范围">坐标范围</dt><dd id="ovRange">—</dd>
+            <dt data-i18n="压感范围">压感范围</dt><dd id="ovPressureRange">—</dd>
+            <dt data-i18n="原始报文">原始报文</dt><dd><code id="ovReport" class="hex">—</code></dd>
           </dl>
           <div class="row">
-            <button class="btn" id="btnTestPen">测试画笔</button>
-            <button class="btn ghost" id="btnReconnect">重新连接设备</button>
+            <button class="btn" id="btnTestPen" data-i18n="测试画笔">测试画笔</button>
+            <button class="btn ghost" id="btnReconnect" data-i18n="重新连接设备">重新连接设备</button>
           </div>
         </div>
 
         <div class="card">
-          <h2>实时笔迹</h2>
+          <h2 data-i18n="实时笔迹">实时笔迹</h2>
           <canvas id="pad" width="640" height="360"></canvas>
           <div class="row" style="margin-top:8px">
-            <button class="btn ghost" id="btnClearPad">清空笔迹</button>
-            <span class="hint inline" id="streamState">连接实时流…</span>
+            <button class="btn ghost" id="btnClearPad" data-i18n="清空笔迹">清空笔迹</button>
+            <span class="hint inline" id="streamState" data-i18n="连接实时流…">连接实时流…</span>
           </div>
           <div class="meters">
-            <div class="meter"><span>压力</span><div class="bar"><i id="pressureBar"></i></div><b id="pressureVal">0</b></div>
-            <div class="meter"><span>坐标</span><div class="coords" id="coordVal">—</div></div>
-            <div class="meter"><span>按键</span><div class="chips" id="buttonVal">—</div></div>
+            <div class="meter"><span data-i18n="压力">压力</span><div class="bar"><i id="pressureBar"></i></div><b id="pressureVal">0</b></div>
+            <div class="meter"><span data-i18n="坐标">坐标</span><div class="coords" id="coordVal">—</div></div>
+            <div class="meter"><span data-i18n="按键">按键</span><div class="chips" id="buttonVal">—</div></div>
           </div>
         </div>
       </div>
@@ -82,11 +87,11 @@
     <!-- ---------------------------------------------------------- mapping -->
     <section class="panel" id="tab-mapping">
       <div class="card">
-        <h2>屏幕映射</h2>
-        <p class="hint">把数位板的活动区域映射到指定显示器或指定矩形。拖动蓝色方框或四角可调整映射区域。</p>
+        <h2 data-i18n="屏幕映射">屏幕映射</h2>
+        <p class="hint" data-i18n="把数位板的活动区域映射到指定显示器或指定矩形。拖动蓝色方框或四角可调整映射区域。">把数位板的活动区域映射到指定显示器或指定矩形。拖动蓝色方框或四角可调整映射区域。</p>
 
         <div class="field">
-          <label for="mapMonitor">显示器</label>
+          <label for="mapMonitor" data-i18n="显示器">显示器</label>
           <select id="mapMonitor"></select>
           <span class="hint inline" id="mapMonitorInfo"></span>
         </div>
@@ -96,16 +101,16 @@
         </div>
 
         <div class="grid four">
-          <div class="field"><label>左 <small>left</small></label><input type="number" id="mapLeft" min="0" max="1" step="0.001"></div>
-          <div class="field"><label>上 <small>top</small></label><input type="number" id="mapTop" min="0" max="1" step="0.001"></div>
-          <div class="field"><label>右 <small>right</small></label><input type="number" id="mapRight" min="0" max="1" step="0.001"></div>
-          <div class="field"><label>下 <small>bottom</small></label><input type="number" id="mapBottom" min="0" max="1" step="0.001"></div>
+          <div class="field"><label><span data-i18n="左">左</span> <small>left</small></label><input type="number" id="mapLeft" min="0" max="1" step="0.001"></div>
+          <div class="field"><label><span data-i18n="上">上</span> <small>top</small></label><input type="number" id="mapTop" min="0" max="1" step="0.001"></div>
+          <div class="field"><label><span data-i18n="右">右</span> <small>right</small></label><input type="number" id="mapRight" min="0" max="1" step="0.001"></div>
+          <div class="field"><label><span data-i18n="下">下</span> <small>bottom</small></label><input type="number" id="mapBottom" min="0" max="1" step="0.001"></div>
         </div>
 
         <div class="checks">
-          <label class="check"><input type="checkbox" id="mapFlipX"> 水平翻转 <small>flip X</small></label>
-          <label class="check"><input type="checkbox" id="mapFlipY"> 垂直翻转 <small>flip Y</small></label>
-          <label class="check"><input type="checkbox" id="mapLeftHand"> 左手模式 <small>left hand</small></label>
+          <label class="check"><input type="checkbox" id="mapFlipX"> <span data-i18n="水平翻转">水平翻转</span> <small>flip X</small></label>
+          <label class="check"><input type="checkbox" id="mapFlipY"> <span data-i18n="垂直翻转">垂直翻转</span> <small>flip Y</small></label>
+          <label class="check"><input type="checkbox" id="mapLeftHand"> <span data-i18n="左手模式">左手模式</span> <small>left hand</small></label>
         </div>
       </div>
     </section>
@@ -114,40 +119,40 @@
     <section class="panel" id="tab-pressure">
       <div class="grid two">
         <div class="card">
-          <h2>压感曲线</h2>
-          <label class="check"><input type="checkbox" id="pAuto"> 自动使用设备压感范围 <small>推荐</small></label>
-          <div class="field"><label>起始压力 <small id="pMinVal"></small></label>
+          <h2 data-i18n="压感曲线">压感曲线</h2>
+          <label class="check"><input type="checkbox" id="pAuto"> <span data-i18n="自动使用设备压感范围">自动使用设备压感范围</span> <small data-i18n="推荐">推荐</small></label>
+          <div class="field"><label><span data-i18n="起始压力">起始压力</span> <small id="pMinVal"></small></label>
             <input type="range" id="pMin" min="0" max="4095" step="1">
           </div>
-          <div class="field"><label>满压压力 <small id="pMaxVal"></small></label>
+          <div class="field"><label><span data-i18n="满压压力">满压压力</span> <small id="pMaxVal"></small></label>
             <input type="range" id="pMax" min="0" max="4095" step="1">
           </div>
-          <div class="field"><label>曲线 <small id="pCurveVal"></small></label>
+          <div class="field"><label><span data-i18n="曲线">曲线</span> <small id="pCurveVal"></small></label>
             <input type="range" id="pCurve" min="0.2" max="3" step="0.05">
           </div>
-          <div class="field"><label>平滑 <small id="pSmoothVal"></small></label>
+          <div class="field"><label><span data-i18n="平滑">平滑</span> <small id="pSmoothVal"></small></label>
             <input type="range" id="pSmooth" min="0" max="0.95" step="0.01">
           </div>
           <div class="field">
-            <label>定位模式</label>
+            <label data-i18n="定位模式">定位模式</label>
             <select id="pMode">
-              <option value="absolute">绝对定位 (absolute)</option>
-              <option value="relative">相对移动 (relative)</option>
+              <option value="absolute" data-i18n="绝对定位 (absolute)">绝对定位 (absolute)</option>
+              <option value="relative" data-i18n="相对移动 (relative)">相对移动 (relative)</option>
             </select>
           </div>
           <div class="field">
-            <label>压感注入</label>
+            <label data-i18n="压感注入">压感注入</label>
             <select id="pInject">
-              <option value="pen">合成画笔 (Windows Ink，带压力)</option>
-              <option value="mouse">鼠标事件 (兼容性最好)</option>
-              <option value="both">两者同时</option>
+              <option value="pen" data-i18n="合成画笔 (Windows Ink，带压力)">合成画笔 (Windows Ink，带压力)</option>
+              <option value="mouse" data-i18n="鼠标事件 (兼容性最好)">鼠标事件 (兼容性最好)</option>
+              <option value="both" data-i18n="两者同时">两者同时</option>
             </select>
           </div>
         </div>
         <div class="card">
-          <h2>曲线预览</h2>
+          <h2 data-i18n="曲线预览">曲线预览</h2>
           <canvas id="curveCanvas" width="480" height="360"></canvas>
-          <p class="hint">横轴为原始压力，纵轴为输出压力。曲线值 &gt;1 更软，&lt;1 更硬。</p>
+          <p class="hint" data-i18n="横轴为原始压力，纵轴为输出压力。曲线值 >1 更软，<1 更硬。">横轴为原始压力，纵轴为输出压力。曲线值 &gt;1 更软，&lt;1 更硬。</p>
         </div>
       </div>
     </section>
@@ -155,12 +160,12 @@
     <!-- ---------------------------------------------------------- buttons -->
     <section class="panel" id="tab-buttons">
       <div class="card">
-        <h2>快捷键 / 按键映射</h2>
-        <p class="hint">按键编号来自 HID 报文。可用动作：<code>none</code>、<code>mouse:left</code>、<code>mouse:right</code>、
+        <h2 data-i18n="快捷键 / 按键映射">快捷键 / 按键映射</h2>
+        <p class="hint" data-i18n-html="按键编号来自 HID 报文。可用动作：<code>none</code>、<code>mouse:left</code>、<code>mouse:right</code>、<code>mouse:middle</code>、<code>key:ctrl+z</code>、<code>key:f5</code>、<code>wheel:up</code>、<code>volume:up</code>。">按键编号来自 HID 报文。可用动作：<code>none</code>、<code>mouse:left</code>、<code>mouse:right</code>、
           <code>mouse:middle</code>、<code>key:ctrl+z</code>、<code>key:f5</code>、<code>wheel:up</code>、<code>volume:up</code>。</p>
         <div id="buttonList" class="bindlist"></div>
         <div class="row">
-          <button class="btn ghost" id="btnAddButton">添加按键</button>
+          <button class="btn ghost" id="btnAddButton" data-i18n="添加按键">添加按键</button>
         </div>
       </div>
     </section>
@@ -168,44 +173,44 @@
     <!-- ---------------------------------------------------------- wheel -->
     <section class="panel" id="tab-wheel">
       <div class="card">
-        <h2>滚轮 / 旋钮</h2>
+        <h2 data-i18n="滚轮 / 旋钮">滚轮 / 旋钮</h2>
         <div class="field">
-          <label>数据来源</label>
+          <label data-i18n="数据来源">数据来源</label>
           <select id="wSource">
-            <option value="z">Z 轴 (常见于滚轮)</option>
-            <option value="none">不使用</option>
+            <option value="z" data-i18n="Z 轴 (常见于滚轮)">Z 轴 (常见于滚轮)</option>
+            <option value="none" data-i18n="不使用">不使用</option>
           </select>
         </div>
         <div class="field">
-          <label>功能</label>
+          <label data-i18n="功能">功能</label>
           <select id="wMode">
-            <option value="scroll">滚动</option>
-            <option value="zoom">缩放 (Ctrl + 滚轮)</option>
-            <option value="volume">音量</option>
-            <option value="brush">画笔大小 ([ ])</option>
-            <option value="none">关闭</option>
+            <option value="scroll" data-i18n="滚动">滚动</option>
+            <option value="zoom" data-i18n="缩放 (Ctrl + 滚轮)">缩放 (Ctrl + 滚轮)</option>
+            <option value="volume" data-i18n="音量">音量</option>
+            <option value="brush" data-i18n="画笔大小 ([ ])">画笔大小 ([ ])</option>
+            <option value="none" data-i18n="关闭">关闭</option>
           </select>
         </div>
-        <div class="field"><label>灵敏度 <small id="wStepVal"></small></label>
+        <div class="field"><label><span data-i18n="灵敏度">灵敏度</span> <small id="wStepVal"></small></label>
           <input type="range" id="wStep" min="1" max="20" step="1">
         </div>
-        <label class="check"><input type="checkbox" id="wInvert"> 反向 <small>invert</small></label>
+        <label class="check"><input type="checkbox" id="wInvert"> <span data-i18n="反向">反向</span> <small>invert</small></label>
       </div>
     </section>
 
     <!-- ---------------------------------------------------------- web -->
     <section class="panel" id="tab-web">
       <div class="card">
-        <h2>网页配置服务</h2>
-        <p class="hint">修改端口后需要重新绑定监听；保存后当前页面会自动跳转到新端口。</p>
+        <h2 data-i18n="网页配置服务">网页配置服务</h2>
+        <p class="hint" data-i18n="修改端口后需要重新绑定监听；保存后当前页面会自动跳转到新端口。">修改端口后需要重新绑定监听；保存后当前页面会自动跳转到新端口。</p>
         <div class="grid two">
-          <div class="field"><label>监听端口 <small>port</small></label><input type="number" id="webPort" min="1" max="65535"></div>
-          <div class="field"><label>绑定地址 <small>bind</small></label><input type="text" id="webBind" placeholder="127.0.0.1"></div>
+          <div class="field"><label><span data-i18n="监听端口">监听端口</span> <small>port</small></label><input type="number" id="webPort" min="1" max="65535"></div>
+          <div class="field"><label><span data-i18n="绑定地址">绑定地址</span> <small>bind</small></label><input type="text" id="webBind" placeholder="127.0.0.1"></div>
         </div>
-        <label class="check"><input type="checkbox" id="webEnabled"> 启用网页配置服务</label>
-        <p class="hint">绑定 <code>0.0.0.0</code> 会允许局域网访问，请自行确认网络环境安全。</p>
+        <label class="check"><input type="checkbox" id="webEnabled"> <span data-i18n="启用网页配置服务">启用网页配置服务</span></label>
+        <p class="hint" data-i18n-html="绑定 <code>0.0.0.0</code> 会允许局域网访问，请自行确认网络环境安全。">绑定 <code>0.0.0.0</code> 会允许局域网访问，请自行确认网络环境安全。</p>
         <div class="row">
-          <button class="btn" id="btnOpenNew">在新标签页打开</button>
+          <button class="btn" id="btnOpenNew" data-i18n="在新标签页打开">在新标签页打开</button>
         </div>
       </div>
     </section>
@@ -214,22 +219,22 @@
     <section class="panel" id="tab-debug">
       <div class="grid two">
         <div class="card">
-          <h2>HID 能力</h2>
+          <h2 data-i18n="HID 能力">HID 能力</h2>
           <div id="capsTable" class="tablewrap"></div>
           <div class="row">
-            <button class="btn ghost" id="btnRefreshCaps">刷新</button>
+            <button class="btn ghost" id="btnRefreshCaps" data-i18n="刷新">刷新</button>
           </div>
         </div>
         <div class="card">
-          <h2>原始报文</h2>
+          <h2 data-i18n="原始报文">原始报文</h2>
           <pre id="rawReport" class="hexblock">—</pre>
-          <h2>注入事件（最近 64 条）</h2>
-          <p class="hint">左右键误触发时，看这里是否出现 <code>barrel</code>/<code>eraser</code> 标记。</p>
+          <h2 data-i18n="注入事件（最近 64 条）">注入事件（最近 64 条）</h2>
+          <p class="hint" data-i18n-html="左右键误触发时，看这里是否出现 <code>barrel</code>/<code>eraser</code> 标记。">左右键误触发时，看这里是否出现 <code>barrel</code>/<code>eraser</code> 标记。</p>
           <div id="injectedTable" class="tablewrap" style="max-height:220px"></div>
           <div class="row">
-            <button class="btn ghost" id="btnClearInjected">清空记录</button>
+            <button class="btn ghost" id="btnClearInjected" data-i18n="清空记录">清空记录</button>
           </div>
-          <h2>系统 HID 设备</h2>
+          <h2 data-i18n="系统 HID 设备">系统 HID 设备</h2>
           <div id="deviceList" class="tablewrap"></div>
         </div>
       </div>
@@ -240,13 +245,14 @@
   <footer class="savebar">
     <div class="saveinfo" id="saveInfo">配置已同步</div>
     <div class="row">
-      <button class="btn ghost" id="btnReset">恢复默认</button>
-      <button class="btn primary" id="btnSave">保存配置</button>
+      <button class="btn ghost" id="btnReset" data-i18n="恢复默认">恢复默认</button>
+      <button class="btn primary" id="btnSave" data-i18n="保存配置">保存配置</button>
     </div>
   </footer>
 </div>
 
 <div class="toast" id="toast"></div>
+<script src="/i18n.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>

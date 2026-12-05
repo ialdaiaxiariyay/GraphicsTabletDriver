@@ -45,7 +45,8 @@ add_custom_command(
     COMMAND "${GTD_PWSH}" -NoProfile -ExecutionPolicy Bypass
             -File "${CMAKE_CURRENT_SOURCE_DIR}/scripts/embed.ps1"
             -WebDir "${GTD_WEB_DIR}" -OutFile "${GTD_WEBUI_H}"
-    DEPENDS "${GTD_WEB_DIR}/index.html" "${GTD_WEB_DIR}/style.css" "${GTD_WEB_DIR}/app.js"
+    DEPENDS "${GTD_WEB_DIR}/index.html" "${GTD_WEB_DIR}/style.css" "${GTD_WEB_DIR}/i18n.js"
+            "${GTD_WEB_DIR}/app.js"
             "${CMAKE_CURRENT_SOURCE_DIR}/scripts/embed.ps1"
     COMMENT "Embedding web UI into generated/webui.h"
     VERBATIM)

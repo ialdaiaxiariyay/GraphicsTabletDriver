@@ -6,7 +6,7 @@ pen input with pressure; settings are edited in a built-in web UI, and the whole
 lives and dies with the console that started it.
 
 - **Runs in the background** — `gtd run` has no window; `gtd install` registers a Windows service
-- **Web configuration** — served at `http://127.0.0.1:10240/` by default, port is configurable and rebinds on change
+- **Web configuration** — served at `http://127.0.0.1:10240/` by default, port is configurable and rebinds on change; UI available in Chinese and English
 - **Pressure** — injected as a synthetic pen (Windows Ink); falls back to mouse events when unavailable
 - **Console-bound lifetime** — the web server starts only with `gtd run` and shuts down when the console closes
 

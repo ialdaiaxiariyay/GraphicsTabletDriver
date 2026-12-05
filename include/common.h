@@ -15,8 +15,6 @@
 #include <string>
 #include <vector>
 #include <cstdint>
-#include <cstdio>
-#include <cstdarg>
 
 // ---------------------------------------------------------------- version
 #define GTD_NAME          "GraphicsTabletDriver"

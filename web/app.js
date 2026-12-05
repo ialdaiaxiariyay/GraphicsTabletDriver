@@ -27,13 +27,13 @@ function toast(msg, kind) {
 
 function markDirty() {
   dirty = true;
-  $('saveInfo').textContent = '配置已修改，尚未保存';
+  $('saveInfo').textContent = t('配置已修改，尚未保存');
   $('saveInfo').className = 'saveinfo dirty';
 }
 
 function markClean() {
   dirty = false;
-  $('saveInfo').textContent = '配置已同步';
+  $('saveInfo').textContent = t('配置已同步');
   $('saveInfo').className = 'saveinfo';
 }
 
@@ -56,7 +56,7 @@ document.querySelectorAll('.tab').forEach((btn) => {
 /* ------------------------------------------------------------------ load */
 async function loadConfig() {
   const r = await api('/api/config');
-  if (!r.ok) { toast('读取配置失败', 'err'); return; }
+  if (!r.ok) { toast(t('读取配置失败'), 'err'); return; }
   config = r.data;
   if (!config.buttons) config.buttons = [];
   syncForm();
@@ -72,12 +72,12 @@ async function loadMonitors() {
     sel.innerHTML = '';
     const all = document.createElement('option');
     all.value = 'all';
-    all.textContent = '所有显示器 / 整个桌面';
+    all.textContent = t('所有显示器 / 整个桌面');
     sel.appendChild(all);
     monitors.forEach((m) => {
       const o = document.createElement('option');
       o.value = String(m.index);
-      o.textContent = `显示器 ${m.index + 1} · ${m.width}×${m.height}${m.primary ? ' (主屏)' : ''}`;
+      o.textContent = tf('显示器 {0} · {1}×{2}{3}', m.index + 1, m.width, m.height, m.primary ? t('（主屏）') : '');
       sel.appendChild(o);
     });
     sel.value = cur;
@@ -90,7 +90,7 @@ function updateMonitorInfo() {
   const v = config.mapping.monitor;
   let info = '';
   if (v === 'all') {
-    info = monitors.length ? `${monitors.length} 个显示器` : '';
+    info = monitors.length ? tf('{0} 个显示器', monitors.length) : '';
   } else {
     const m = monitors[Number(v)];
     if (m) info = `${m.width}×${m.height} @ ${m.left},${m.top}`;
@@ -117,19 +117,19 @@ function renderStatus() {
   $('version').textContent = 'v' + (status.version || '');
   const box = $('connBox');
   box.classList.toggle('on', !!d.connected);
-  $('connText').textContent = d.connected ? '已连接' : '未连接';
+  $('connText').textContent = d.connected ? t('已连接') : t('未连接');
   $('connSub').textContent = d.connected
-    ? (d.product || 'HID 数位板')
-    : (d.lastError || '等待数位板…');
+    ? (d.product || t('HID 数位板'))
+    : (d.lastError || t('等待数位板…'));
 
   $('ovProduct').textContent = d.product || '—';
   $('ovVidPid').textContent = d.connected
     ? `VID ${hex4(d.vid)}  PID ${hex4(d.pid)}` : '—';
   $('ovRate').textContent = d.connected ? `${(d.rate || 0).toFixed(0)} Hz` : '—';
   $('ovPackets').textContent = d.packets != null ? d.packets : '—';
-  $('ovBackend').textContent = d.backend === 'pen' ? '合成画笔 (Windows Ink)' : '鼠标事件';
+  $('ovBackend').textContent = d.backend === 'pen' ? t('合成画笔 (Windows Ink)') : t('鼠标事件');
   $('ovRange').textContent = caps.hasX ? `X ${caps.xMin}…${caps.xMax} · Y ${caps.yMin}…${caps.yMax}` : '—';
-  $('ovPressureRange').textContent = caps.hasPressure ? `${caps.pressureMin}…${caps.pressureMax}` : '不支持 / 未检测到';
+  $('ovPressureRange').textContent = caps.hasPressure ? `${caps.pressureMin}…${caps.pressureMax}` : t('不支持 / 未检测到');
   $('ovReport').textContent = d.lastReport || '—';
 
   const p = st.pressure || 0;
@@ -241,8 +241,8 @@ function updateMeters(s) {
 function startLiveStream() {
   if (!window.EventSource) return;
   const es = new EventSource('/api/events');
-  es.onopen = () => { const el = $('streamState'); if (el) el.textContent = '实时流已连接'; };
-  es.onerror = () => { const el = $('streamState'); if (el) el.textContent = '实时流断开，正在重连'; };
+  es.onopen = () => { const el = $('streamState'); if (el) el.textContent = t('实时流已连接'); };
+  es.onerror = () => { const el = $('streamState'); if (el) el.textContent = t('实时流断开，正在重连'); };
   es.onmessage = (ev) => {
     let s;
     try { s = JSON.parse(ev.data); } catch (e) { return; }
@@ -316,7 +316,7 @@ function drawMap() {
     ctx.strokeRect(a.x + 0.5, a.y + 0.5, w - 1, h - 1);
     ctx.fillStyle = '#7f93aa';
     ctx.font = '12px "Segoe UI", sans-serif';
-    ctx.fillText(`显示器 ${m.index + 1}`, a.x + 8, a.y + 18);
+    ctx.fillText(tf('显示器 {0}', m.index + 1), a.x + 8, a.y + 18);
   });
 
   const t = targetRectPixels();
@@ -456,7 +456,7 @@ function drawCurve() {
 
   ctx.fillStyle = '#8b9bb0';
   ctx.font = '12px "Segoe UI", sans-serif';
-  ctx.fillText('原始压力 →', 10, H - 8);
+  ctx.fillText(t('原始压力 →'), 10, H - 8);
 }
 
 /* ------------------------------------------------------------------ form */
@@ -495,8 +495,8 @@ function updatePressureLabels() {
   const c = config.pen;
   const caps = padCaps();
   $('pAuto').checked = !!c.pressureAuto;
-  $('pMinVal').textContent = c.pressureAuto ? `${caps.pMin || 0}（设备）` : c.pressureMin;
-  $('pMaxVal').textContent = c.pressureAuto ? `${caps.pMax}（设备）` : c.pressureMax;
+  $('pMinVal').textContent = c.pressureAuto ? `${caps.pMin || 0}${t('（设备）')}` : c.pressureMin;
+  $('pMaxVal').textContent = c.pressureAuto ? `${caps.pMax}${t('（设备）')}` : c.pressureMax;
   $('pMin').disabled = !!c.pressureAuto;
   $('pMax').disabled = !!c.pressureAuto;
   $('pCurveVal').textContent = Number(c.curve).toFixed(2);
@@ -510,7 +510,7 @@ function renderBindings() {
   if (!config.buttons.length) {
     const p = document.createElement('p');
     p.className = 'hint';
-    p.textContent = '尚未配置按键。点击“添加按键”开始映射快捷键。';
+    p.textContent = t('尚未配置按键。点击“添加按键”开始映射快捷键。');
     box.appendChild(p);
     return;
   }
@@ -522,12 +522,12 @@ function renderBindings() {
     const idx = document.createElement('input');
     idx.type = 'number';
     idx.min = 1; idx.max = 32; idx.value = b.index;
-    idx.title = 'HID 按键编号';
+    idx.title = t('HID 按键编号');
     idx.addEventListener('change', () => { b.index = clamp(parseInt(idx.value, 10) || 1, 1, 32); markDirty(); });
 
     const label = document.createElement('span');
     label.className = 'idx';
-    label.textContent = '按键 ' + b.index;
+    label.textContent = tf('按键 {0}', b.index);
 
     const act = document.createElement('input');
     act.type = 'text';
@@ -539,7 +539,7 @@ function renderBindings() {
     const del = document.createElement('button');
     del.className = 'btn ghost danger';
     del.textContent = '×';
-    del.title = '删除';
+    del.title = t('删除');
     del.addEventListener('click', () => { config.buttons.splice(i, 1); markDirty(); renderBindings(); });
 
     row.appendChild(idx);
@@ -569,14 +569,15 @@ async function loadInjected() {
   const r = await api('/api/debug/injected');
   if (!r.ok) return;
   const evs = (r.data && r.data.events) || [];
-  let html = '<table><thead><tr><th>t(ms)</th><th>事件</th><th>标志</th><th>坐标</th><th>压力</th><th>笔尖</th><th>橡皮</th><th>侧键</th></tr></thead><tbody>';
+  let html = '<table><thead><tr><th>t(ms)</th><th>' + t('事件') + '</th><th>' + t('标志') + '</th><th>' + t('坐标') +
+    '</th><th>' + t('压力') + '</th><th>' + t('笔尖') + '</th><th>' + t('橡皮') + '</th><th>' + t('侧键') + '</th></tr></thead><tbody>';
   evs.slice(-64).reverse().forEach((e) => {
     const flag = (e.barrel ? ' <b style="color:#ef4444">barrel</b>' : '') + (e.eraser ? ' <b style="color:#f59e0b">eraser</b>' : '');
     html += `<tr><td>${e.t}</td><td>${e.kind}</td><td>0x${(e.flags >>> 0).toString(16)}${flag}</td>` +
-            `<td>${e.x}, ${e.y}</td><td>${e.p}</td><td>${e.tip ? '是' : ''}</td><td>${e.eraser ? '是' : ''}</td><td>${e.barrel ? '是' : ''}</td></tr>`;
+            `<td>${e.x}, ${e.y}</td><td>${e.p}</td><td>${e.tip ? t('是') : ''}</td><td>${e.eraser ? t('是') : ''}</td><td>${e.barrel ? t('是') : ''}</td></tr>`;
   });
   html += '</tbody></table>';
-  $('injectedTable').innerHTML = evs.length ? html : '<p class="hint">暂无注入事件</p>';
+  $('injectedTable').innerHTML = evs.length ? html : '<p class="hint">' + t('暂无注入事件') + '</p>';
 }
 
 function renderCaps() {
@@ -586,20 +587,21 @@ function renderCaps() {
   if (!caps) { box.textContent = '—'; return; }
 
   const rows = [
-    ['X', caps.hasX ? `${caps.xMin} … ${caps.xMax}` : '不支持'],
-    ['Y', caps.hasY ? `${caps.yMin} … ${caps.yMax}` : '不支持'],
-    ['压力', caps.hasPressure ? `${caps.pressureMin} … ${caps.pressureMax}` : '不支持'],
-    ['TipSwitch', caps.hasTipSwitch ? '有' : '无'],
-    ['InRange', caps.hasInRange ? '有' : '无'],
-    ['Eraser', caps.hasEraser ? '有' : '无'],
-    ['按键数量', caps.buttonCount],
-    ['Report ID', caps.usesReportIds ? '使用' : '不使用'],
+    ['X', caps.hasX ? `${caps.xMin} … ${caps.xMax}` : t('不支持')],
+    ['Y', caps.hasY ? `${caps.yMin} … ${caps.yMax}` : t('不支持')],
+    [t('压力'), caps.hasPressure ? `${caps.pressureMin} … ${caps.pressureMax}` : t('不支持')],
+    ['TipSwitch', caps.hasTipSwitch ? t('有') : t('无')],
+    ['InRange', caps.hasInRange ? t('有') : t('无')],
+    ['Eraser', caps.hasEraser ? t('有') : t('无')],
+    [t('按键数量'), caps.buttonCount],
+    ['Report ID', caps.usesReportIds ? t('使用') : t('不使用')],
   ];
 
   let html = '<table><tbody>';
   rows.forEach(([k, v]) => { html += `<tr><th>${k}</th><td>${v}</td></tr>`; });
   html += '</tbody></table>';
-  html += '<table><thead><tr><th>Page</th><th>Usage</th><th>合集</th><th>最小</th><th>最大</th><th>位宽</th></tr></thead><tbody>';
+  html += '<table><thead><tr><th>Page</th><th>Usage</th><th>' + t('合集') + '</th><th>' + t('最小') +
+    '</th><th>' + t('最大') + '</th><th>' + t('位宽') + '</th></tr></thead><tbody>';
   (caps.values || []).forEach((v) => {
     html += `<tr><td>0x${v.page.toString(16)}</td><td>0x${v.usage.toString(16)}</td>` +
             `<td>${v.link}</td><td>${v.min}</td><td>${v.max}</td><td>${v.bits}</td></tr>`;
@@ -612,16 +614,16 @@ async function loadDevices() {
   const r = await api('/api/devices');
   if (!r.ok) return;
   const list = (r.data && r.data.devices) || [];
-  let html = '<table><thead><tr><th>设备</th><th>VID:PID</th><th>Usage</th><th>类型</th></tr></thead><tbody>';
+  let html = '<table><thead><tr><th>' + t('设备') + '</th><th>VID:PID</th><th>Usage</th><th>' + t('类型') + '</th></tr></thead><tbody>';
   list.forEach((d) => {
-    const kind = d.pen ? '画笔' : (d.digitizer ? '数字化仪' : '其它');
-    html += `<tr title="${d.path}"><td>${d.product || '(未命名)'}</td>` +
+    const kind = d.pen ? t('画笔') : (d.digitizer ? t('数字化仪') : t('其它'));
+    html += `<tr title="${d.path}"><td>${d.product || t('(未命名)')}</td>` +
             `<td>${hex4(d.vid)}:${hex4(d.pid)}</td>` +
             `<td>0x${(d.usagePage || 0).toString(16)}:0x${(d.usage || 0).toString(16)}</td>` +
             `<td>${kind}</td></tr>`;
   });
   html += '</tbody></table>';
-  $('deviceList').innerHTML = list.length ? html : '<p class="hint">未发现 HID 设备</p>';
+  $('deviceList').innerHTML = list.length ? html : '<p class="hint">' + t('未发现 HID 设备') + '</p>';
 }
 
 /* ------------------------------------------------------------------ save */
@@ -635,29 +637,29 @@ async function save() {
 
   const r = await api('/api/config', { method: 'PUT', body: JSON.stringify(config) });
   if (!r.ok) {
-    toast((r.data && r.data.error) || '保存失败', 'err');
+    toast((r.data && r.data.error) || t('保存失败'), 'err');
     return;
   }
 
   config = r.data.config;
   markClean();
-  toast('配置已保存', 'ok');
+  toast(t('配置已保存'), 'ok');
 
   if (r.data.rebind) {
     const port = config.web.port;
-    toast(`服务正在切换到端口 ${port}…`, 'ok');
+    toast(tf('服务正在切换到端口 {0}…', port), 'ok');
     setTimeout(() => { window.location.href = `${location.protocol}//${location.hostname}:${port}/`; }, 900);
   }
 }
 
 async function resetConfig() {
-  if (!confirm('确定恢复默认配置吗？当前设置会丢失。')) return;
+  if (!confirm(t('确定恢复默认配置吗？当前设置会丢失。'))) return;
   const r = await api('/api/config/reset', { method: 'POST' });
-  if (!r.ok) { toast('恢复失败', 'err'); return; }
+  if (!r.ok) { toast(t('恢复失败'), 'err'); return; }
   config = r.data;
   syncForm();
   markClean();
-  toast('已恢复默认配置', 'ok');
+  toast(t('已恢复默认配置'), 'ok');
   setTimeout(() => location.reload(), 700);
 }
 
@@ -715,11 +717,11 @@ function wire() {
   // overview actions
   $('btnTestPen').addEventListener('click', async () => {
     const r = await api('/api/test/pen', { method: 'POST', body: '{}' });
-    toast(r.ok ? '已注入一次测试笔画' : '注入失败（后端不可用）', r.ok ? 'ok' : 'err');
+    toast(r.ok ? t('已注入一次测试笔画') : t('注入失败（后端不可用）'), r.ok ? 'ok' : 'err');
   });
   $('btnReconnect').addEventListener('click', async () => {
     const r = await api('/api/reconnect', { method: 'POST', body: '{}' });
-    toast(r.ok ? '正在重新枚举设备…' : '操作失败', r.ok ? 'ok' : 'err');
+    toast(r.ok ? t('正在重新枚举设备…') : t('操作失败'), r.ok ? 'ok' : 'err');
   });
   $('btnRefreshCaps').addEventListener('click', () => { loadDevices(); renderCaps(); });
   $('btnClearPad').addEventListener('click', () => { padRaw.length = 0; drawPadLive(live, padCaps()); });
@@ -739,6 +741,15 @@ function wire() {
     if (dirty) { e.preventDefault(); e.returnValue = ''; }
   });
 }
+
+
+// re-render generated content when the UI language changes
+window.onLangChange = () => {
+  renderBindings();
+  loadMonitors().then(() => { drawMap(); });
+  drawCurve();
+  pollStatus();
+};
 
 /* ------------------------------------------------------------------ boot */
 (async function boot() {

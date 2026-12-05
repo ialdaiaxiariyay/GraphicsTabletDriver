@@ -369,6 +369,8 @@ HttpResponse WebServer::Route(const HttpRequest& req) {
     if (method == "GET" || method == "HEAD") {
         if (path == "/" || path == "/index.html")
             return HttpResponse::Text(kAssetIndexHtml, "text/html; charset=utf-8");
+        if (path == "/i18n.js")
+            return HttpResponse::Text(kAssetI18nJs, "application/javascript; charset=utf-8");
         if (path == "/app.js")
             return HttpResponse::Text(kAssetAppJs, "application/javascript; charset=utf-8");
         if (path == "/style.css")
